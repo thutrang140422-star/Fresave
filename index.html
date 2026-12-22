@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRESHSAVE - Quản lý thực phẩm</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f8f2;
+    color: #244333;
+}
+
+header {
+    background: #218653;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin-top: 10px;
+}
+
+nav {
+    background: white;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+}
+
+nav button {
+    border: none;
+    background: #e3f3e8;
+    color: #218653;
+    padding: 12px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+nav button:hover,
+nav button.active {
+    background: #218653;
+    color: white;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    color: #218653;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.primary {
+    background: #218653;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.food {
+    padding: 13px;
+    margin: 10px 0;
+    background: #eff8f0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.warning {
+    color: #d98220;
+    font-weight: bold;
+}
+
+.expired {
+    color: #d33;
+    font-weight: bold;
+}
+
+.recipe {
+    background: #eff8f0;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.recipe h3 {
+    color: #218653;
+    margin-bottom: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #218653;
+    color: white;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    nav {
+        flex-direction: column;
+    }
+    nav button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🥬 FRESHSAVE</h1>
+    <p>Quản lý thực phẩm thông minh - Sống xanh mỗi ngày</p>
+</header>
+
+<nav>
+    <button class="active" onclick="showPage('home',this)">Trang chủ</button>
+    <button onclick="showPage('storage',this)">Thời hạn bảo quản</button>
+    <button onclick="showPage('fridge',this)">Tủ lạnh của bạn</button>
+    <button onclick="showPage('cooking',this)">Gợi ý nấu ăn</button>
+</nav>
+
+<div class="container">
+
+<!-- TRANG CHỦ -->
+<section id="home" class="page active">
+
+<h2>📥 Nhập thực phẩm</h2>
+
+<div class="card">
+
+<label>Tên thực phẩm:</label>
+<input id="foodName" placeholder="Nhập tên thực phẩm...">
+
+<label>Loại thực phẩm:</label>
+<select id="foodType">
+<option>Trái cây</option>
+<option>Rau củ</option>
+<option>Thịt cá</option>
+<option>Khác</option>
+</select>
+
+<label>Ngày mua:</label>
+<input type="date" id="buyDate">
+
+<label>Ngày hết hạn:</label>
+<input type="date" id="expiryDate">
+
+<button class="primary" onclick="addFood()">
++ Thêm vào tủ lạnh
+</button>
+
+</div>
+
+</section>
+
+<!-- THỜI HẠN BẢO QUẢN -->
+<section id="storage" class="page">
+
+<h2>❄️ Thời hạn bảo quản</h2>
+
+<div class="card">
+<h3>Ngăn mát (0–4°C)</h3>
+<p>Phù hợp bảo quản rau củ, trái cây cần làm lạnh và thức ăn đã nấu chín.</p>
+</div>
+
+<div class="card">
+<h3>Ngăn đông (khoảng -18°C)</h3>
+<p>Phù hợp bảo quản thịt, cá và thực phẩm cần trữ đông.</p>
+</div>
+
+<div class="card">
+<h3>📝 Lưu ý khi bảo quản</h3>
+<p>• Đậy kín thực phẩm.</p>
+<p>• Tách riêng đồ sống và đồ chín.</p>
+<p>• Ưu tiên sử dụng thực phẩm mua trước.</p>
+<p>• Kiểm tra tình trạng thực phẩm trước khi sử dụng.</p>
+</div>
+
+</section>
+
+<!-- TỦ LẠNH -->
+<section id="fridge" class="page">
+
+<h2>🧊 Tủ lạnh của bạn</h2>
+
+<div class="card">
+<h3>Danh sách thực phẩm</h3>
+<div id="foodList">
+Chưa có thực phẩm.
+</div>
+</div>
+
+</section>
+
+<!-- GỢI Ý NẤU ĂN -->
+<section id="cooking" class="page">
+
+<h2>🍳 Hôm nay nấu món gì?</h2>
+
+<div class="card">
+
+<p>Nhập nguyên liệu bạn đang có:</p>
+
+<input id="ingredients"
+placeholder="Ví dụ: trứng, cà chua, rau cải...">
+
+<button class="primary" onclick="suggestFood()">
+Gợi ý món ăn
+</button>
+
+<div id="suggestions"></div>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+FRESHSAVE - Tiết kiệm thực phẩm, bảo vệ môi trường 🌱
+</footer>
+
+<script>
+
+// CHUYỂN TRANG
+function showPage(page, button) {
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.querySelectorAll('nav button').forEach(b => {
+        b.classList.remove('active');
+    });
+
+    document.getElementById(page).classList.add('active');
+    button.classList.add('active');
+}
+
+// LƯU THỰC PHẨM
+let foods = JSON.parse(localStorage.getItem('foods')) || [];
+
+function addFood() {
+
+    let name = document.getElementById('foodName').value;
+    let type = document.getElementById('foodType').value;
+    let buy = document.getElementById('buyDate').value;
+    let expiry = document.getElementById('expiryDate').value;
+
+    if (!name || !buy || !expiry) {
+        alert('Vui lòng nhập đầy đủ thông tin!');
+        return;
+    }
+
+    if (expiry < buy) {
+        alert('Ngày hết hạn không được trước ngày mua!');
+        return;
+    }
+
+    foods.push({
+        name: name,
+        type: type,
+        buy: buy,
+        expiry: expiry
+    });
+
+    localStorage.setItem('foods', JSON.stringify(foods));
+
+    alert('Đã thêm thực phẩm thành công!');
+
+    document.getElementById('foodName').value = '';
+    document.getElementById('buyDate').value = '';
+    document.getElementById('expiryDate').value = '';
+
+    displayFoods();
+}
+
+// HIỂN THỊ THỰC PHẨM
+function displayFoods() {
+
+    let list = document.getElementById('foodList');
+
+    if (foods.length === 0) {
+        list.innerHTML = 'Chưa có thực phẩm.';
+        return;
+    }
+
+    list.innerHTML = '';
+
+    foods.forEach((food, index) => {
+
+        let today = new Date();
+        today.setHours(0,0,0,0);
+
+        let expiry = new Date(food.expiry + 'T00:00:00');
+
+        let days = Math.ceil(
+            (expiry - today) / (1000 * 60 * 60 * 24)
+        );
+
+        let status = '';
+
+        if (days < 0) {
+            status = '<span class="expired">Đã quá hạn</span>';
+        } else if (days <= 3) {
+            status = '<span class="warning">Sắp hết hạn</span>';
+        } else {
+            status = 'Còn ' + days + ' ngày';
+        }
+
+        list.innerHTML += `
+        <div class="food">
+            <div>
+                <b>${escapeHTML(food.name)}</b><br>
+                ${escapeHTML(food.type)}<br>
+                Hạn: ${food.expiry}<br>
+                ${status}
+            </div>
+
+            <button class="primary"
+                onclick="deleteFood(${index})">
+                Xóa
+            </button>
+        </div>
+        `;
+    });
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;',
+        '"':'&quot;', "'":'&#39;'
+    }[c]));
+}
+
+// XÓA THỰC PHẨM
+function deleteFood(index) {
+
+    foods.splice(index, 1);
+
+    localStorage.setItem('foods', JSON.stringify(foods));
+
+    displayFoods();
+}
+
+// GỢI Ý MÓN ĂN
+function suggestFood() {
+
+    let text = document.getElementById('ingredients')
+        .value.toLowerCase();
+
+    let result = document.getElementById('suggestions');
+
+    let recipes = [];
+
+    if (text.includes('trứng') && text.includes('cà chua')) {
+        recipes.push(`
+        <div class="recipe">
+            <h3>🍅 Trứng sốt cà chua</h3>
+            <p>1. Rửa sạch và cắt cà chua.</p>
+            <p>2. Chiên trứng vừa chín.</p>
+            <p>3. Xào cà chua với gia vị.</p>
+            <p>4. Cho trứng vào đảo đều và nấu chín.</p>
+        </div>
+        `);
+    }
+
+    if (text.includes('cơm') && text.includes('trứng')) {
+        recipes.push(`
+        <div class="recipe">
+            <h3>🍚 Cơm chiên trứng</h3>
+            <p>1. Làm tơi cơm nguội đã được bảo quản an toàn.</p>
+            <p>2. Chiên trứng.</p>
+            <p>3. Cho cơm vào đảo đều.</p>
+            <p>4. Nêm gia vị và nấu nóng đều.</p>
+        </div>
+        `);
+    }
+
+    if (text.includes('rau') && text.includes('thịt')) {
+        recipes.push(`
+        <div class="recipe">
+            <h3>🥬 Canh rau thịt bằm</h3>
+            <p>1. Rửa sạch rau.</p>
+            <p>2. Xào thịt bằm đến khi chín.</p>
+            <p>3. Thêm nước và đun sôi.</p>
+            <p>4. Cho rau vào nấu chín.</p>
+        </div>
+        `);
+    }
+
+    if (!text.trim()) {
+        result.innerHTML = 'Vui lòng nhập nguyên liệu!';
+        return;
+    }
+
+    if (recipes.length === 0) {
+        result.innerHTML = `
+        <div class="recipe">
+            <h3>🥘 Gợi ý món xào thập cẩm</h3>
+            <p>Bạn có thể kết hợp các loại rau củ còn tươi,
+            an toàn với thịt hoặc trứng có sẵn.</p>
+            <p>Hãy nấu chín kỹ trước khi ăn.</p>
+        </div>`;
+    } else {
+        result.innerHTML = recipes.join('');
+    }
+}
+
+// HIỂN THỊ DANH SÁCH KHI MỞ WEBSITE
+displayFoods();
+
+</script>
+
+</body>
+</html>
